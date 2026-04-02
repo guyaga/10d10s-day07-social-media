@@ -65,9 +65,9 @@ This skill combines **design + publishing** — create branded social media grap
 ## Step 1: Set Up Upload Post (Publishing)
 
 1. Go to [upload-post.com](https://upload-post.com) and sign up
-2. **Pricing:** ~$25 for 5 social media channels
-   - 1 channel = 1 platform for 1 brand (e.g., "My Brand on Instagram" = 1 channel)
-   - 5 channels covers most setups (Instagram + LinkedIn + Facebook + TikTok + X)
+2. **Pricing:** ~$25 for 5 brands (each brand connects up to 11 platforms)
+   - 1 brand = all 11 platforms connected (e.g., "My Brand on Instagram" = 1 channel)
+   - 5 brands — each brand gets all 11 platforms
 3. **Connect your social accounts** in the Upload Post dashboard
 4. **Get your API key** from the dashboard
 5. Set it:
