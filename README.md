@@ -1,211 +1,99 @@
 <p align="center">
-  <img src="cover.jpg" alt="Social Media Content & Publishing" width="100%">
+  <img src="cover.jpg" alt="Social Media Publisher" width="100%">
 </p>
 
-<h1 align="center">Day 7 — Social Media Content & Publishing</h1>
-<p align="center">
-  <strong>10 Days 10 Skills</strong> · Claude Code Course by <a href="https://bestguy.ai">Guy Aga</a>
-</p>
-<p align="center">
-  <img src="https://img.shields.io/badge/Design-Gemini%203%20Pro-E63B2E?style=flat-square" alt="Gemini">
-  <img src="https://img.shields.io/badge/Publish-Upload%20Post-111111?style=flat-square" alt="Upload Post">
-  <img src="https://img.shields.io/badge/Level-Beginner-E8E4DD?style=flat-square&labelColor=111111" alt="Beginner">
-</p>
+# Social Media Publisher
 
----
+A Claude Code skill that **publishes, schedules and measures your social posts** through Upload-Post:
+photos, carousels (also photos mixed with video slides), videos and Reels, Stories and text posts, to
+Instagram, Facebook, LinkedIn, X, Threads, TikTok, YouTube, Pinterest, Bluesky and Google Business.
 
-## What is This?
+- The caption lands in the right field on every platform (Hebrew and emoji included).
+- You always see a preview first, and nothing posts without your yes.
+- The same post can never go out twice, and it checks the result after posting.
+- It schedules in your timezone or into a queue, finds your best hours, and lists or cancels scheduled posts.
+- It writes a weekly report: impressions, reach and engagement per account and per post, and what worked.
 
-This skill combines **design + publishing** — create branded social media graphics and post them to 11 platforms, all from Claude Code. Design once, publish everywhere.
+## What you need
 
-### Two Skills in One
+| | |
+|---|---|
+| Claude Code | any plan |
+| Node.js 18+ | https://nodejs.org |
+| Upload-Post account | https://app.upload-post.com, free to start |
+| Social accounts | connected inside the Upload-Post dashboard |
 
-| Capability | What You Get |
-|-----------|-------------|
-| **Design** | Branded single images + multi-slide carousels using AI |
-| **Publish** | Post to Instagram, TikTok, YouTube, LinkedIn, Facebook, X, Threads, Pinterest, Bluesky, Reddit, Google Business |
+**Cost:** Upload-Post Free = 10 uploads a month, 2 profiles, no TikTok. Basic = $24/mo ($16/mo yearly),
+unlimited uploads, 5 profiles, TikTok included. Analytics and scheduling are in every plan.
+(Prices checked 29.12.2026.)
 
-### What Can You Do?
-
-```
-"Create a branded Instagram post announcing our product launch and publish it"
-"Design a 7-slide carousel about AI tips and schedule it for tomorrow at 10am"
-"Post this image to Instagram, LinkedIn, and Twitter at the same time"
-```
-
----
-
-## Supported Platforms (11)
-
-| Platform | Post Types |
-|----------|-----------|
-| Instagram | Feed, Stories, Carousels, Reels |
-| TikTok | Videos |
-| YouTube | Videos, Shorts |
-| LinkedIn | Posts, Carousels |
-| Facebook | Posts, Stories |
-| X (Twitter) | Posts, Threads |
-| Threads | Posts |
-| Pinterest | Pins |
-| Bluesky | Posts |
-| Reddit | Posts |
-| Google Business | Posts |
-
----
-
-## Prerequisites
-
-- [ ] **Claude Code** (Pro or Max subscription)
-- [ ] **Gemini API Key** (already have from Day 1 — for image generation)
-- [ ] **Upload Post account** (for publishing — [upload-post.com](https://upload-post.com))
-- [ ] **Your brand assets** (logo + colors — from Day 6, or provide manually)
-
----
-
-## Step 1: Set Up Upload Post (Publishing)
-
-1. Go to [upload-post.com](https://upload-post.com) and sign up
-2. **Pricing:** ~$25 for 5 brands (each brand connects up to 11 platforms)
-   - 1 brand = all 11 platforms connected (e.g., "My Brand on Instagram" = 1 channel)
-   - 5 brands — each brand gets all 11 platforms
-3. **Connect your social accounts** in the Upload Post dashboard
-4. **Get your API key** from the dashboard
-5. Set it:
-   ```bash
-   export UPLOAD_POST_API_KEY=your-key-here
-   ```
-
----
-
-## Step 2: Install the Skill
-
-### The Easy Way (Recommended)
-
-Open Claude Code and paste:
+## Install: paste this into Claude Code
 
 ```
-Install the social-media-publisher skill from https://github.com/guyaga/10d10s-day07-social-media and help me set up my UPLOAD_POST_API_KEY for publishing to social media. I also need the GEMINI_API_KEY for image generation (I may already have it from Day 1).
+Install the social-media-publisher skill from https://github.com/guyaga/10d10s-day07-social-media
+into ~/.claude/skills/social-media-publisher (git clone, or git pull if it is already there).
+Then install the Upload-Post CLI with "npm install -g @upload-post/cli", run
+"node ~/.claude/skills/social-media-publisher/scripts/doctor.mjs" and walk me through what it says
+(account, "upload-post login", connecting my social accounts).
 ```
 
-### Manual Way
+Manual:
 
 ```bash
-cd ~/.claude/skills/
-git clone https://github.com/guyaga/10d10s-day07-social-media social-media-publisher
+git clone https://github.com/guyaga/10d10s-day07-social-media ~/.claude/skills/social-media-publisher
+npm install -g @upload-post/cli
+upload-post login                      # paste your key from https://app.upload-post.com/api-keys
+node ~/.claude/skills/social-media-publisher/scripts/doctor.mjs
 ```
 
----
+Prefer not to install the CLI? Set `UPLOAD_POST_API_KEY` in your environment, or copy `.env.example`
+to `.env` in the skill folder and put the key there. Everything still works.
+There is also an official Upload-Post MCP connector; see `references/api-and-mcp.md`.
 
-## How to Use It
-
-### Create a Branded Post
-
-```
-Create an Instagram post (1:1, 1080x1080) for my brand:
-- Title: "5 AI Tools You Need in 2026"
-- Style: minimal, dark background, bold white text
-- My brand colors: #111111, #E63B2E, #F5F3EE
-- Include my logo from ~/brand-profiles/mybrand/assets/logo.png
-```
-
-### Create a Carousel
+## First things to ask
 
 ```
-Create a 7-slide Instagram carousel about "How AI Saves 10 Hours/Week":
-Slide 1: Hook — bold question
-Slides 2-6: One tip per slide with number
-Slide 7: CTA — follow for more
-
-Use my brand colors. 1080x1350 size (4:5 vertical).
+Check my Upload-Post setup and show my profiles.
+```
+```
+When is the best time to post on my Instagram?
+```
+```
+Make me this week's social report for my main profile.
+```
+```
+Schedule these 5 slides as an Instagram carousel for Sunday 10:00 Israel time,
+with the caption in caption.txt. Show me the preview first.
+```
+```
+Show my scheduled posts and cancel the one for Friday.
+```
+```
+Post this Reel to Instagram and TikTok with a first comment with my link.
 ```
 
-### Publish to One Platform
+## What is inside
 
-```
-Post ~/social-posts/product-launch.png to Instagram with caption:
-"Introducing AI Studio — create content 10x faster 🚀
-#AI #ContentCreation #Launch"
-```
+| File | What it does |
+|---|---|
+| `SKILL.md` | How Claude uses the skill |
+| `scripts/doctor.mjs` | Checks Node, CLI, key, plan and connected accounts; tells you the next step |
+| `scripts/publish.mjs` | Preview, then publish or schedule; right caption fields; no double posts; checks the result |
+| `scripts/schedule.mjs` | List and cancel scheduled posts; queue slots; automatic best-time queue |
+| `scripts/best-times.mjs` | Best hours to post per platform |
+| `scripts/report.mjs` | Weekly report as Markdown and HTML |
+| `references/` | Caption fields per platform, scheduling, analytics, API and MCP, plans |
 
-### Publish to Multiple Platforms at Once
+## Good to know
 
-```
-Post ~/social-posts/product-launch.png to Instagram, LinkedIn, and Twitter with this caption:
-"We just launched something big. Link in bio."
-```
+- Reddit is switched off on Upload-Post for now, so the skill does not offer it.
+- Facebook posts go to Pages, not personal profiles.
+- For Hebrew captions, keep the text in a UTF-8 file (`caption.txt`); the skill handles the rest.
+- Updating: `git -C ~/.claude/skills/social-media-publisher pull`.
 
-### Schedule a Post
+To make the carousel images themselves, see the companion skill
+[social-carousel](https://github.com/guyaga/social-carousel), which hands its slides to this one.
 
-```
-Schedule ~/social-posts/carousel/ as an Instagram carousel for tomorrow at 10:00 AM (Israel time) with caption:
-"5 ways AI saves me 10+ hours every week 👇
-Save this for later ↗️"
-```
+Upload-Post docs: https://docs.upload-post.com
 
-### Full Pipeline (Days 1, 6, 7)
-
-```
-1. Use my brand profile from ~/brand-profiles/mybrand/ (Day 6)
-2. Generate a branded post image with my colors and logo (Day 1)
-3. Write a caption and publish to Instagram + LinkedIn (Day 7)
-```
-
----
-
-## Carousel Design Tips
-
-### The 7-Slide Framework
-
-| Slide | Purpose | Example |
-|-------|---------|---------|
-| 1 | **Hook** | "90% of marketers make this mistake" |
-| 2 | **Context** | Why this matters to your audience |
-| 3-6 | **Value** | One numbered tip per slide |
-| 7 | **CTA** | "Follow for more" / "Save this" / "Link in bio" |
-
-### Best Sizes by Platform
-
-| Platform | Best Size | Why |
-|----------|-----------|-----|
-| Instagram | 1080x1350 (4:5) | Takes up more feed space |
-| LinkedIn | 1080x1350 (4:5) | Same reason |
-| Twitter/X | 1200x675 (16:9) | Optimized for timeline |
-| Pinterest | 1000x1500 (2:3) | Vertical performs best |
-
----
-
-## Important Rules
-
-1. **ALWAYS review image + caption before posting** — Claude will show you
-2. **NEVER post without your explicit "yes"** — this is real, public content
-3. **Check which accounts are connected** — know where it's going
-4. **Brand consistency** — always use your colors, logo, and style
-5. **Carousels > single images** — 2-3x more engagement on Instagram/LinkedIn
-
----
-
-## Troubleshooting
-
-| Problem | Solution |
-|---------|----------|
-| "Upload Post API key not found" | Set `UPLOAD_POST_API_KEY` in terminal |
-| "No accounts connected" | Connect social accounts at upload-post.com dashboard |
-| Post failed on one platform | Check that platform is connected and permissions are correct |
-| Image looks wrong on platform | Check aspect ratio matches the platform (see table above) |
-| Carousel not posting | Make sure all images are the same size |
-
----
-
-## Links
-
-- [Upload Post — Sign Up](https://upload-post.com)
-- [Upload Post Docs](https://docs.upload-post.com)
-- [Course Page — bestguy.ai](https://bestguy.ai/course/10-days-10-skills)
-- [HTML Skill Guide (Hebrew)](https://bestguy.ai/course/guides/day07-social-media.html)
-
----
-
-<p align="center">
-  <strong>10 Days 10 Skills</strong> — Claude Code Course<br>
-  <a href="https://bestguy.ai">bestguy.ai</a> · Guy Aga © 2026
-</p>
+MIT license.

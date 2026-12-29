@@ -1,219 +1,141 @@
 ---
 name: social-media-publisher
-description: Design branded social media content and publish to 11 platforms (Instagram, TikTok, YouTube, LinkedIn, Facebook, X/Twitter, Threads, Pinterest, Bluesky, Reddit, Google Business) using Upload Post API. Create single images with Gemini 3 Pro and carousels with inference.sh. Use when the user wants to create and publish social media posts, design carousels, schedule posts, or manage multi-platform publishing.
+description: Publish, schedule and measure social media posts through Upload-Post - photos, carousels (also photos mixed with videos), videos, Reels and text posts to Instagram, Facebook, LinkedIn, X, Threads, TikTok, YouTube, Pinterest, Bluesky and Google Business. Puts the caption in the right field per platform, previews first, never posts twice (idempotency key), checks the result, schedules in any timezone or into the queue, finds the best hours to post, lists and cancels scheduled posts, and writes a weekly organic analytics report (impressions, reach, engagement per profile and per post, what worked). Use when the user wants to post, publish, upload or schedule to social media or Instagram, see or cancel scheduled posts, asks when to post, or wants social stats or a weekly social report.
 allowed-tools: Read, Write, Edit, Bash, Glob
 ---
 
-# Social Media Content & Publishing
+# Social Media Publisher (Upload-Post)
 
-Design branded social media graphics and publish to 11+ platforms — all from Claude Code.
+Publish and schedule posts to 13 platforms and report on how they did, from Claude Code.
+Built on [Upload-Post](https://www.upload-post.com): the official CLI first, the API key as a fallback,
+the MCP connector as a third route.
 
-## What This Skill Does
+Skill folder: `$HOME/.claude/skills/social-media-publisher` (below: `$SKILL`). All scripts need Node 18+ and no packages.
 
-Two capabilities in one:
-1. **Design** — Create branded posts (single images + carousels) using AI
-2. **Publish** — Post to 11 social platforms via Upload Post API
+## The one rule
 
-## Setup
+**Nothing is published without the user's clear yes in this conversation.**
+1. Run `publish.mjs` without `--send`. It prints a preview: profile, platforms, when, media, the text per field.
+2. Show the user that preview **and the images or video** (Read the files so they see them).
+3. Only after an explicit yes ("yes, post it", "go"), run the same command again with `--send`.
+4. A change to the caption, media, time or platforms is a new post: preview and ask again.
+5. Prefer scheduling over posting now when the user has no strong reason to post now.
 
-### Part A: Design Tools
+Never guess the profile when there is more than one: list them and ask.
 
-**Already installed from Day 1:** You need `GEMINI_API_KEY` for image generation.
-
-**For carousels**, install inference.sh CLI:
-```bash
-npx skills add inference-sh/skills@agent-tools
-infsh login
-```
-
-**Brand assets needed:**
-- Your brand logo (PNG, transparent background)
-- Brand colors (hex codes)
-- Brand style description
-
-If you did Day 6 (Web Intelligence), you already have a brand profile with all of this.
-
-### Part B: Publishing — Upload Post
-
-1. **Sign up** at [upload-post.com](https://upload-post.com)
-2. **Pricing:** ~$25 for 5 brands (each brand can connect up to 11 channels/platforms)
-   - Each "brand" can connect up to 11 platforms (Instagram, TikTok, YouTube, LinkedIn, etc.)
-   - Example: 1 brand = Instagram + LinkedIn + Facebook + TikTok + X + Threads + Pinterest + more
-3. **Connect your social accounts** in the Upload Post dashboard
-4. **Get your API key** from the dashboard
-5. **Set the key:**
-   ```bash
-   export UPLOAD_POST_API_KEY=your-key-here
-   ```
-
-### Supported Platforms
-
-| Platform | Post Types |
-|----------|-----------|
-| **Instagram** | Feed, Stories, Carousels, Reels |
-| **TikTok** | Videos |
-| **YouTube** | Videos, Shorts |
-| **LinkedIn** | Posts, Carousels |
-| **Facebook** | Posts, Stories |
-| **X (Twitter)** | Posts, Threads |
-| **Threads** | Posts |
-| **Pinterest** | Pins |
-| **Bluesky** | Posts |
-| **Reddit** | Posts |
-| **Google Business** | Posts |
-
----
-
-## Workflow 1: Create a Branded Post
-
-### Step 1: Define Your Brand
-
-Tell Claude your brand details (or reference your Day 6 brand profile):
-```
-My brand colors are:
-- Primary: #111111 (black)
-- Accent: #E63B2E (red)
-- Background: #F5F3EE (off-white)
-
-My logo is at: ~/brand-profiles/mybrand/assets/logo.png
-Style: minimal, modern, Swiss-design
-```
-
-### Step 2: Generate the Image
-
-```
-Create an Instagram post (1:1) announcing our new product launch.
-Title: "Introducing AI Studio"
-Subtitle: "Create content 10x faster"
-Use my brand colors and include the logo.
-Save to ~/social-posts/product-launch.png
-```
-
-Claude uses Gemini 3 Pro (nano-banano-pro skill from Day 1) to generate the image.
-
-### Aspect Ratios by Platform
-
-| Platform | Recommended Ratio | Pixels |
-|----------|------------------|--------|
-| Instagram Post | 1:1 or 4:5 | 1080x1080 or 1080x1350 |
-| Instagram Story | 9:16 | 1080x1920 |
-| LinkedIn Post | 1:1 or 4:3 | 1080x1080 |
-| Twitter/X | 16:9 | 1200x675 |
-| Pinterest | 2:3 | 1000x1500 |
-| Facebook | 1:1 | 1080x1080 |
-
----
-
-## Workflow 2: Create a Carousel
-
-Use the 7-slide framework for high engagement:
-
-| Slide | Purpose |
-|-------|---------|
-| 1 | **Hook** — Bold claim or question that stops the scroll |
-| 2 | **Context** — Why this matters |
-| 3-6 | **Value** — One tip/point per slide, numbered |
-| 7 | **CTA** — Follow, save, share, visit link |
-
-```
-Create a 7-slide Instagram carousel about "5 Ways AI Can Save You 10 Hours/Week"
-Use my brand colors. Make it educational and shareable.
-Export all slides as PNGs to ~/social-posts/carousel/
-```
-
-For HTML-based carousels with inference.sh:
-```bash
-infsh app run infsh/html-to-image --input '{
-  "html": "<div style=\"width:1080px;height:1350px;...your html...\"></div>"
-}'
-```
-
----
-
-## Workflow 3: Publish to Social Media
-
-### Post a Single Image
-
-```
-Post ~/social-posts/product-launch.png to Instagram and LinkedIn with this caption:
-
-"Introducing AI Studio — create content 10x faster with AI-powered tools.
-
-Link in bio for early access.
-
-#AI #ContentCreation #ProductLaunch"
-```
-
-### Post a Carousel
-
-```
-Post all images in ~/social-posts/carousel/ as an Instagram carousel with this caption:
-
-"5 ways AI saves me 10+ hours every week 👇
-
-Save this for later ↗️
-
-#AI #Productivity #Tips"
-```
-
-### API Call Structure
+## Setup check (run first in a new session)
 
 ```bash
-curl -s -X POST "https://api.upload-post.com/api/upload_photos" \
-  -H "Authorization: Apikey $UPLOAD_POST_API_KEY" \
-  -F "user=YOUR_PROFILE_NAME" \
-  -F "platform[]=instagram" \
-  -F "platform[]=linkedin" \
-  -F "description=Your caption here" \
-  -F "photos[]=@/path/to/image.png"
+node "$SKILL/scripts/doctor.mjs"
 ```
 
-**Multi-platform:** Add multiple `-F "platform[]=..."` to post to several platforms at once.
+It checks Node, the CLI, the key, the plan and the connected accounts, and prints the next step in plain words.
+Setup for a new member:
 
-### Schedule a Post
+1. Free account at https://app.upload-post.com, create a profile, connect the social accounts (browser).
+2. `npm install -g @upload-post/cli` then `upload-post login` (paste the key from https://app.upload-post.com/api-keys).
+3. No CLI? Set `UPLOAD_POST_API_KEY`, or put it in `$SKILL/.env` (see `.env.example`). Everything still works.
+
+Plans: Free = 10 uploads a month, no TikTok, 2 profiles. Basic = $24/mo, unlimited uploads, 5 profiles. See `references/plans.md`.
+
+## Find the profile
 
 ```bash
-  -F "scheduled_date=2026-04-15T10:00:00" \
-  -F "timezone=Asia/Jerusalem" \
+upload-post profiles --json        # or: node "$SKILL/scripts/doctor.mjs"
 ```
+Accounts marked `reauth_required` / RECONNECT must be reconnected in the dashboard before they can post.
 
-### Add First Comment (Instagram)
+## Publish or schedule
 
 ```bash
-  -F "first_comment=Link in bio! 🔗" \
+node "$SKILL/scripts/publish.mjs" --profile my-brand --platforms instagram,linkedin \
+  --media slide-01.png slide-02.png slide-03.png --caption-file caption.txt \
+  --schedule 2027-01-05T10:00:00 --timezone Asia/Jerusalem
+# shows the preview only. After the user's yes, add --send
 ```
 
----
+| Post | How |
+|---|---|
+| Single photo | `--media photo.jpg` |
+| Carousel | `--media 1.png 2.png ...` (2-20, same size, in order) |
+| Photos + video slides | `--media 1.png clip.mp4 3.png` (Instagram and Threads only) |
+| Video / Reel | `--media clip.mp4` (Instagram makes it a Reel) |
+| Story | add `--option media_type=STORIES` (Instagram) |
+| Text | no `--media`, just `--caption` (X, LinkedIn, Threads, Facebook, Bluesky) |
 
-## Critical Rules
+- **Caption**: write it to a UTF-8 file and use `--caption-file` (always for Hebrew, emoji, line breaks).
+  The script fills the right field for each platform (`instagram_description`, `facebook_title`,
+  `linkedin_description`, `x_title`, `threads_title`, `tiktok_title`/`tiktok_description`, ...), not only `description`.
+  Details: `references/captions-and-platforms.md`.
+- **Short title**: `--title` for YouTube, Pinterest and TikTok photo posts (default: the first line).
+- **When**: `--schedule <ISO time> --timezone <IANA>`, or `--queue` for the next free queue slot, or neither = now.
+- **Extras**: `--first-comment "..."`, `--option key=value` for any Upload-Post field (`is_ai_generated=true`,
+  `collaborators=...`, `facebook_page_id=...`, `pinterest_board_id=...`, `privacy_level=SELF_ONLY`).
+- **Exact request**: add `--dry-run` to also print the request the CLI would send.
+- **No double posts**: the script makes an idempotency key from the post's content. Re-running the same
+  command after a timeout never publishes twice. It is printed in the preview.
+- **After `--send`** it checks the result: for a post now it waits for every platform and prints the post URLs
+  (exit code 4 if a platform failed); for a scheduled post it prints the `job_id` and confirms it is in the scheduled list.
+- Reddit is not available on Upload-Post right now. Do not offer it.
 
-1. **ALWAYS show the image to the user before posting** — read and display it
-2. **ALWAYS show the caption for approval** before posting
-3. **NEVER post without explicit user confirmation** — this is real, public posting
-4. **Ask which account/profile** if the user has multiple connected
-5. **Verify platform selection** — confirm where the post is going
-6. **Check the aspect ratio** matches the target platform
+Show the user the post URLs or the job_id and the scheduled time when done.
 
----
+## Scheduled posts and the queue
 
-## Full Pipeline Example (Days 1-7)
-
+```bash
+upload-post scheduled -p my-brand --json         # or: node "$SKILL/scripts/schedule.mjs" list --profile my-brand
+upload-post cancel <job_id>                      # or: node "$SKILL/scripts/schedule.mjs" cancel <job_id>
+upload-post status <request_id|job_id> --json    # result of one post
+upload-post history --limit 20 --json            # past posts
+node "$SKILL/scripts/schedule.mjs" queue --profile my-brand        # queue slots and the next free one
+node "$SKILL/scripts/schedule.mjs" queue-auto --profile my-brand   # queue follows the best hours
 ```
-1. Day 6: Build brand profile from my website
-2. Day 1: Generate a branded post image with my colors and logo
-3. Day 7: Create the caption and publish to Instagram + LinkedIn
-4. Day 7: Create a carousel version for higher engagement
-5. Day 7: Schedule the carousel for tomorrow at 10am
+Scheduled times come back in UTC; convert to the user's timezone when you show them.
+Cancel only posts the user names; other people's or other brands' scheduled posts may be in the same account.
+More: `references/scheduling.md`.
+
+## Best times to post
+
+```bash
+node "$SKILL/scripts/best-times.mjs" --profile my-brand --timezone Asia/Jerusalem
 ```
+Gives the top hours per platform with where they come from and how sure they are. With too little data
+(new account, under 10 posts) it says so. Then suggest a sensible time and say it is a guess.
 
----
+## Analytics and the weekly report
 
-## Best Practices
+```bash
+upload-post analytics my-brand --json                                   # account numbers per platform
+node "$SKILL/scripts/report.mjs" --profile my-brand --days 7            # weekly report, .md + .html
+```
+The report has: what worked (best post by engagement rate, widest reach, best format, most saved/shared),
+account numbers (followers, reach, impressions, profile views, likes, comments, shares, saves),
+a table of recent posts with their numbers, and the best hours per platform. It is read-only.
+Open the HTML for the user, then sum it up in 3-5 plain lines and suggest one thing to try next week.
+Details and endpoints: `references/analytics.md`.
 
-1. **Brand consistency** — always use your brand colors and logo
-2. **Platform-native sizes** — don't post a 16:9 image to Instagram (crop it to 1:1)
-3. **Carousels > single images** — 2-3x more engagement on Instagram and LinkedIn
-4. **Schedule, don't post immediately** — plan your content calendar
-5. **Review everything** — always check image + caption before publishing
-6. **Use the hook framework** for carousels — Slide 1 must stop the scroll
-7. **Keep text readable** — large font, high contrast, minimal words per slide
+## Making the content
+
+This skill publishes. To make the images:
+- Carousels, including seamless panorama carousels: the `social-carousel` skill (it hands its slides back here).
+- Single images: the image skill you have (Nano Banana 3 or GPT Image).
+Sizes: 1080x1350 (4:5) for feed and carousels, 1080x1920 for Reels, Stories and TikTok.
+
+## Other routes
+
+- **API only** (no CLI): every script works with `UPLOAD_POST_API_KEY`; `publish.mjs` falls back to the API by itself.
+- **MCP**: the official Upload-Post connector, or `claude mcp add --transport http upload-post https://mcp.upload-post.com/mcp --header "Authorization: Apikey $UPLOAD_POST_API_KEY"`.
+  It cannot read local files (needs public URLs). The same preview-and-ask rule applies.
+See `references/api-and-mcp.md`.
+
+## When something fails
+
+| Message | What to do |
+|---|---|
+| No API key / 401 | `upload-post login` again, or check `UPLOAD_POST_API_KEY` |
+| 403 on TikTok | TikTok needs a paid plan |
+| 429 monthly limit | Free plan is 10 uploads a month; wait or upgrade |
+| `reauth_required` / reconnect | Reconnect that account in the Upload-Post dashboard |
+| `page_id is required` (Facebook) | `--option facebook_page_id=<id>` (`/api/uploadposts/facebook/pages` lists them) |
+| A platform FAIL after posting | Read its error; fix and post again only to that platform |
+| Wait timed out (exit 5) | It keeps running: `upload-post status <request_id>` |
