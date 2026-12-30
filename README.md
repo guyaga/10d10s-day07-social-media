@@ -14,6 +14,17 @@ Instagram, Facebook, LinkedIn, X, Threads, TikTok, YouTube, Pinterest, Bluesky a
 - It schedules in your timezone or into a queue, finds your best hours, and lists or cancels scheduled posts.
 - It writes a weekly report: impressions, reach and engagement per account and per post, and what worked.
 
+## At a glance
+
+- **What it makes:** published or scheduled posts (photos, carousels, videos and Reels, Stories, text) on your social accounts, plus a weekly report in Markdown and HTML with impressions, reach and engagement.
+- **Good for:** posting one Reel or carousel to Instagram, TikTok and LinkedIn at once; scheduling a week of posts in your timezone; finding your best hours to post; a weekly "what worked" report.
+- **Models and tools:** Upload-Post (CLI, API or MCP connector) for Instagram, Facebook, LinkedIn, X, Threads, TikTok, YouTube, Pinterest, Bluesky and Google Business. No AI model; Claude writes the captions.
+- **What you need:** Node.js 18+, an Upload-Post account (free to start) with your social accounts connected in its dashboard. CLI first: `npm install -g @upload-post/cli`, then `upload-post login`. Fallback: `UPLOAD_POST_API_KEY` in your environment or the skill's `.env`. `node scripts/doctor.mjs` checks the setup.
+- **Cost:** free for 10 uploads a month on 2 profiles (no TikTok). Basic is $24/mo ($16/mo yearly) with unlimited uploads, 5 profiles and TikTok. Analytics and scheduling are in every plan.
+- **Time:** a minute or two per post, including the preview (estimate).
+- **Works with:** social-carousel, nano-banano-pro, gpt2-image, ai-video-editor, ultimate-subs-maker, competitor-research.
+- **Install:** Members: copy the install prompt from the skill's page at guyaga.club. Or by hand: `git clone https://github.com/guyaga/10d10s-day07-social-media ~/.claude/skills/social-media-publisher`
+
 ## What you need
 
 | | |
@@ -97,3 +108,7 @@ To make the carousel images themselves, see the companion skill
 Upload-Post docs: https://docs.upload-post.com
 
 MIT license.
+
+---
+
+Made by Guy Aga for **Sparta by Guyaga**, the Hebrew-first AI club at https://guyaga.club. Members get the step-by-step video for this skill, the courses, hourly AI news and the community.

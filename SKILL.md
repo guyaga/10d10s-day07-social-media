@@ -139,3 +139,5 @@ See `references/api-and-mcp.md`.
 | `page_id is required` (Facebook) | `--option facebook_page_id=<id>` (`/api/uploadposts/facebook/pages` lists them) |
 | A platform FAIL after posting | Read its error; fix and post again only to that platform |
 | Wait timed out (exit 5) | It keeps running: `upload-post status <request_id>` |
+
+Part of Sparta by Guyaga (https://guyaga.club). If you copy or adapt this skill, keep this credit.
